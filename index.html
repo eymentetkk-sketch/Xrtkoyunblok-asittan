@@ -164,6 +164,20 @@ body.sidehide #side{margin-left:calc(-1 * var(--side))}
 .tchip{flex:none;background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;touch-action:manipulation;min-height:36px}
 .tchip.on{border-color:var(--neon);color:var(--neon);box-shadow:0 0 0 2px var(--glow)}
 .tchip.off{opacity:.5}
+.cdet{margin-top:10px;border:1px solid var(--line,#2a3340);border-radius:10px;padding:8px 10px;font-size:13px}.cdet summary{cursor:pointer;color:var(--neon)}.cdet .cd{margin-top:8px}.cdet pre{white-space:pre-wrap;word-break:break-word;margin:4px 0 0;max-height:220px;overflow:auto;font-size:12px;line-height:1.45;font-family:inherit;opacity:.9}.cdet .bad{color:var(--danger,#ff4d6d)}
+.guide details{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;padding:0 12px;background:rgba(255,255,255,.02)}
+.guide summary{cursor:pointer;padding:12px 0;font-weight:600;font-size:14px;color:var(--neon)}
+.guide p,.guide li{font-size:13px;line-height:1.6;margin:6px 0}
+.guide ol,.guide ul{padding-left:20px;margin:6px 0 12px}
+.guide a{color:var(--neon2,var(--neon));text-decoration:underline;word-break:break-all}
+.guide .gk{display:inline-block;padding:1px 7px;border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.06);font-size:12px;white-space:nowrap}
+.guide .gw{padding:8px 10px;border-left:3px solid var(--neon);background:rgba(255,255,255,.04);border-radius:6px}
+.guide .gfig{display:block;width:100%;max-width:340px;margin:10px auto;color:var(--text,inherit)}
+.guide .mock{border:1px dashed var(--line);border-radius:12px;padding:12px;text-align:center}
+.guide .gm{display:inline-block;margin:3px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px}
+.guide .gm.on{border-color:var(--neon);color:var(--neon)}
+.guide .gc{font-size:11px;opacity:.7;margin-top:6px}
+.thumbs.gen img{width:100%!important;max-width:420px;height:auto!important;max-height:none!important;border-radius:12px}
 #vstat{flex:none;font-size:12px;color:var(--neon2);white-space:nowrap}
 .box{display:flex;align-items:flex-end;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:6px;transition:.15s}
 .box:focus-within{border-color:var(--neon);box-shadow:0 0 0 3px var(--glow)}
@@ -350,6 +364,8 @@ a.btn.chan{background:linear-gradient(135deg,var(--neon),var(--neon3));color:var
       <div class="composer">
         <div id="tools">
           <button class="tchip" id="chipTts" type="button">🔊 Sesli yanıt</button>
+          <button class="tchip" id="chipCouncil" type="button">🧠 Konsey</button>
+          <button class="tchip" id="chipImg" type="button">🎨 Resim çiz</button>
           <span id="vstat"></span>
         </div>
         <div id="pending"></div>
@@ -382,6 +398,122 @@ a.btn.chan{background:linear-gradient(135deg,var(--neon),var(--neon3));color:var
 <div id="modal"><div class="sheet" role="dialog" aria-label="Ayarlar">
   <div class="hd"><span>⚙ AYARLAR</span><button type="button" id="btnCloseModal" aria-label="Kapat">×</button></div>
   <div class="bd">
+    <div class="sec" id="secGuide">
+      <h4>📖 Kurulum rehberi (adım adım)</h4>
+      <div class="note" style="margin-bottom:10px">Hiç bilmiyorsan baştan sırayla oku. Başlıklara dokununca açılır. Anahtarları kimseyle paylaşma.</div>
+      <div class="guide">
+
+      <details open><summary>0) Bu uygulama nasıl çalışır?</summary>
+        <p>Uygulama bir <b>yapay zeka sohbet sayfası</b>. Yapay zekalar internette, şirketlerin sunucularında çalışır. Onlara bağlanmak için her sağlayıcıdan bir <b>API anahtarı</b> (uzun bir şifre) alıp uygulamaya yapıştırırsın. Anahtar yalnızca senin cihazında saklanır.</p>
+        <svg class="gfig" viewBox="0 0 320 212" role="img" aria-label="Konsey şeması">
+          <rect x="6" y="6" width="308" height="200" rx="12" fill="none" stroke="currentColor" opacity=".25"/>
+          <text x="160" y="26" text-anchor="middle" font-size="12" fill="currentColor">Sen: bir soru yazarsın</text>
+          <path d="M160 32 V46 M60 46 H260 M60 46 V58 M160 46 V58 M260 46 V58" stroke="currentColor" fill="none" opacity=".6"/>
+          <rect x="14" y="58" width="92" height="34" rx="8" fill="none" stroke="currentColor"/><text x="60" y="79" text-anchor="middle" font-size="11" fill="currentColor">Model 1</text>
+          <rect x="114" y="58" width="92" height="34" rx="8" fill="none" stroke="currentColor"/><text x="160" y="79" text-anchor="middle" font-size="11" fill="currentColor">Model 2</text>
+          <rect x="214" y="58" width="92" height="34" rx="8" fill="none" stroke="currentColor"/><text x="260" y="79" text-anchor="middle" font-size="11" fill="currentColor">Model 3</text>
+          <path d="M60 94 V120 H160 M160 94 V120 M260 94 V120 H160 M160 120 V130" stroke="currentColor" fill="none" opacity=".6"/>
+          <rect x="70" y="130" width="180" height="26" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="160" y="147" text-anchor="middle" font-size="11" fill="currentColor">Yönetici (Gemini / GPT) birleştirir</text>
+          <text x="160" y="176" text-anchor="middle" font-size="12" fill="currentColor">Sana tek, düzgün bir cevap gelir ✓</text>
+          <text x="160" y="197" text-anchor="middle" font-size="9.5" fill="currentColor" opacity=".7">Modeller: OpenRouter anahtarı · Yönetici: Gemini/GPT anahtarı</text>
+        </svg>
+        <p><b>Hangi anahtarlar lazım?</b></p>
+        <ul>
+          <li><b>Sadece sohbet:</b> Gemini anahtarı (ücretsiz) <i>veya</i> OpenAI anahtarı (ücretli). Biri yeter.</li>
+          <li><b>🧠 Konsey modu (3 yapay zeka):</b> OpenRouter anahtarı (ücretsiz). Gemini anahtarı da varsa birleştirmeyi o yapar, daha kaliteli olur; yoksa 3 modelden biri yapar.</li>
+          <li><b>🎨 Resim çizme:</b> anahtar gerekmez.</li>
+        </ul>
+      </details>
+
+      <details><summary>1) Gemini API anahtarı nasıl alınır? (ücretsiz)</summary>
+        <ol>
+          <li>Telefonda ya da bilgisayarda Chrome'u aç, <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a> adresine git.</li>
+          <li>Google hesabınla giriş yap. Şartlar çıkarsa kabul et.</li>
+          <li><span class="gk">API anahtarı oluştur</span> (İngilizcesi <span class="gk">Create API key</span>) düğmesine bas.</li>
+          <li>Bir proje seçmeni isterse listeden birini seç ya da yeni proje oluştur.</li>
+          <li>Çıkan <b>AIzaSy</b> ile başlayan uzun yazının yanındaki kopyala simgesine bas.</li>
+          <li>Bu uygulamada <span class="gk">⚙ Ayarlar</span> &gt; <span class="gk">Gemini API anahtarı</span> kutusuna yapıştır. Boşluk kalmasın.</li>
+          <li>Altındaki <span class="gk">🩺 Bağlantıyı test et</span> düğmesine bas. Yeşil tik çıkarsa tamam.</li>
+        </ol>
+        <p class="gw">Not: Ücretsiz kotanın günlük sınırı var. "Kota doldu" yazarsa bir süre bekle ya da üstteki model menüsünden daha hafif bir model seç.</p>
+      </details>
+
+      <details><summary>2) OpenRouter anahtarı nasıl alınır? (Konsey için, ücretsiz)</summary>
+        <ol>
+          <li><a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">openrouter.ai/keys</a> adresine git.</li>
+          <li><span class="gk">Sign in</span> ile Google hesabınla giriş yap. Kart bilgisi istemez.</li>
+          <li><span class="gk">Create Key</span> düğmesine bas. Ad olarak istediğini yaz (örn. xrtk), <span class="gk">Create</span>'e bas.</li>
+          <li>Çıkan <b>sk-or-</b> ile başlayan yazıyı <b>hemen kopyala</b>. Bir daha gösterilmez; kaybedersen yenisini oluşturursun.</li>
+          <li>Uygulamada <span class="gk">⚙ Ayarlar</span> &gt; <span class="gk">🧠 Konsey</span> bölümündeki <span class="gk">OpenRouter API anahtarı</span> kutusuna yapıştır.</li>
+        </ol>
+        <p class="gw">Ücretsiz modellerde günde yaklaşık 50 istek sınırı olabilir. Konsey her soruda 4 istek harcar (3 taslak + 1 birleştirme), yani günde yaklaşık 12 soru.</p>
+      </details>
+
+      <details><summary>3) 🧠 Konsey (3 yapay zeka) nasıl çalıştırılır?</summary>
+        <ol>
+          <li>OpenRouter anahtarını yukarıdaki gibi yapıştır.</li>
+          <li><span class="gk">✨ Otomatik 3 model seç</span> düğmesine bas. Altında seçilen 3 modelin adı çıkar. (Ücretsiz model listesi sürekli değişir, bu yüzden elle yazmak yerine bunu kullan.)</li>
+          <li>Ayarları kapat (× simgesi).</li>
+          <li>Yazı kutusunun üstündeki <span class="gk">🧠 Konsey</span> düğmesine bas. Yazısı <b>"Konsey: AÇIK"</b> olmalı.</li>
+          <li>Bir soru sor. Önce "Konsey toplanıyor…" görürsün, her modelin yanında ⏳ → ✓ ya da ✗ çıkar.</li>
+        </ol>
+        <div class="gfig mock"><span class="gm">🔊 Sesli yanıt</span><span class="gm on">🧠 Konsey: AÇIK</span><span class="gm">🎨 Resim çiz</span><div class="gc">↑ Yazı kutusunun hemen üstünde bu 3 düğme bulunur</div></div>
+        <p><b>Cevabın altında ne yazar?</b></p>
+        <ul>
+          <li><b>✓</b> o model cevap verdi, <b>✗</b> veremedi (yoğunluk ya da limit). Biri ✗ olsa bile kalanlar birleştirilir.</li>
+          <li><b>"🧠 Konsey taslakları"</b> başlığına dokunursan her modelin kendi cevabını ve ✗ olanın nedenini görürsün.</li>
+        </ul>
+        <p class="gw">Yavaşlık normal: 3 model beklenir, sonra birleştirme yapılır. Hızlı cevap istiyorsan Konsey'i kapat.</p>
+      </details>
+
+      <details><summary>4) 🎨 Resim nasıl çizdirilir?</summary>
+        <ol>
+          <li>Yazı kutusuna <b>Resim çiz: kırmızı spor araba</b> yaz (ya da <span class="gk">🎨 Resim çiz</span> düğmesine bas).</li>
+          <li>Şöyle de yazabilirsin: <b>uzay gemisi resmi çiz</b>, <b>logo oluştur: kartal</b>.</li>
+          <li>10-60 saniye bekle. Resim cevabın içinde çıkar. <span class="gk">⬇ Büyük aç / kaydet</span> bağlantısıyla büyütüp kaydedersin.</li>
+        </ol>
+        <p class="gw">Ücretsiz servis aynı anda tek resim çizer ve iki resim arasında yaklaşık 45 saniye bekletir. Hata çıkarsa bir dakika sonra tekrar dene. Resimler 768×768 boyutundadır.</p>
+      </details>
+
+      <details><summary>5) Sohbetlerimi nasıl kaydederim, başka cihaza nasıl taşırım?</summary>
+        <ul>
+          <li><b>Otomatik kayıt:</b> Ayarlar'daki "Bu cihazda otomatik kaydet" açıksa sohbetlerin kapatıp açınca geri gelir. Bu kayıt <b>o cihazda ve o internet adresinde</b> saklanır.</li>
+          <li><b>Yedek / taşıma:</b> <span class="gk">💾 İndir</span> ile sohbetleri dosya olarak indir. Diğer cihazda <span class="gk">📂 Sohbet Dosyasını Yükle</span> ile seç.</li>
+          <li><b>PIN:</b> Ayarlar'dan PIN koyarsan indirdiğin dosya ve cihazdaki kayıt şifrelenir. <b>PIN'i unutursan veri kurtarılamaz.</b></li>
+          <li>Başkasına dosya verirken Ayarlar'da <span class="gk">İndirilen dosyaya API anahtarlarını da yaz</span> kutusunu kapat, yoksa anahtarların dosyanın içinde olur.</li>
+        </ul>
+      </details>
+
+      <details><summary>6) Telefona uygulama gibi ekleme</summary>
+        <ol>
+          <li>Siteyi Chrome'da aç.</li>
+          <li>Sağ üstteki <b>⋮</b> menüsüne bas.</li>
+          <li><span class="gk">Ana ekrana ekle</span> ya da <span class="gk">Uygulamayı yükle</span> seçeneğine bas.</li>
+          <li>Ana ekranda simge çıkar. Sohbetler aynı kalır.</li>
+        </ol>
+      </details>
+
+      <details><summary>7) Hata mesajı çıktı, ne yapmalıyım?</summary>
+        <ul>
+          <li><b>"Kota doldu" / 429:</b> Limit dolmuş. Bir dakika bekle; Gemini'de hafif model seç; Konsey'de günlük limit (~50) dolmuş olabilir.</li>
+          <li><b>"API anahtarı geçersiz" / 401:</b> Anahtarı yanlış kopyalamış olabilirsin. Silip yeniden yapıştır, başında/sonunda boşluk olmasın.</li>
+          <li><b>"Bu model ücretsiz kullanılamıyor":</b> Ücretsiz modelin süresi dolmuş. <span class="gk">✨ Otomatik 3 model seç</span> düğmesine bas.</li>
+          <li><b>"Konsey modellerinin hiçbiri cevap vermedi":</b> Mesajın altında her modelin nedeni yazar. Yoğunluk olabilir; biraz sonra tekrar dene.</li>
+          <li><b>Hiç cevap gelmiyor:</b> Gemini anahtarı yoksa 🧠 Konsey düğmesinin "AÇIK" olduğundan emin ol.</li>
+          <li><b>"Bağlantı kurulamadı":</b> VPN, reklam engelleyici ya da ağ engeli olabilir. Ayarlar'daki <span class="gk">🩺 Bağlantıyı test et</span> nedenini gösterir.</li>
+        </ul>
+      </details>
+
+      <details><summary>8) Güvenlik: anahtarlarımı nasıl korurum?</summary>
+        <ul>
+          <li>Anahtarı sohbetlere, mesajlara, ekran görüntülerine <b>yazma</b>, kimseye gönderme.</li>
+          <li>Birine yanlışlıkla gösterdiysen ilgili sitenin "keys" sayfasından anahtarı silip yenisini oluştur.</li>
+          <li>Ortak bilgisayarda işin bitince Ayarlar'dan "Bu cihazdaki kaydı sil" düğmesine bas.</li>
+        </ul>
+      </details>
+
+      </div>
+    </div>
     <div class="sec" id="secKeys">
       <h4>Yapay zeka sağlayıcı</h4>
       <div class="field"><div class="seg" id="provSeg"><button type="button" data-prov="gemini">✦ Gemini</button><button type="button" data-prov="openai">◎ OpenAI (GPT)</button></div></div>
@@ -396,6 +528,21 @@ a.btn.chan{background:linear-gradient(135deg,var(--neon),var(--neon3));color:var
       <div class="btns one" style="margin-bottom:12px"><button type="button" class="btn" id="btnDiag">🩺 Bağlantıyı test et</button></div>
       <div class="note" id="diagOut" style="display:none;white-space:pre-wrap;margin-bottom:12px"></div>
       <label class="check"><input type="checkbox" id="fallback"><span>Kota dolarsa otomatik yedek model dene (önce aynı sağlayıcının diğer modelleri, sonra anahtarı varsa diğer sağlayıcı)</span></label>
+    </div>
+
+    <div class="sec" id="secCouncil">
+      <h4>🧠 Konsey modu (3 açık kaynak model + birleştirici)</h4>
+      <label class="check"><input type="checkbox" id="council"><span>Konsey modunu aç: sorunu 3 açık kaynak modele sorar, sonra cevapları kontrol edip birleştirerek tek cevap verir (birleştirici: varsa Gemini/GPT, yoksa açık kaynak modellerden biri)</span></label>
+      <div class="field"><label class="l" for="orKey">OpenRouter API anahtarı (sk-or-…)</label>
+        <div class="krow"><input type="password" id="orKey" placeholder="sk-or-..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" data-eye="orKey" aria-label="Göster/gizle">👁</button></div>
+        <div class="note" style="margin-top:6px">Ücretsiz anahtar: openrouter.ai/keys. Ücretsiz modellerde günlük yaklaşık 50 istek sınırı olabilir; Konsey her soruda 3 istek harcar. Tek bir OpenRouter anahtarı yeterlidir. Gemini veya OpenAI anahtarı da girilmişse birleştirmeyi o yapar (daha kaliteli); yoksa 3 modelden biri yapar.</div></div>
+      <div class="field"><label class="l" for="orM0">Model 1</label><input type="text" id="orM0" list="orList" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+      <div class="field"><label class="l" for="orM1">Model 2</label><input type="text" id="orM1" list="orList" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+      <div class="field"><label class="l" for="orM2">Model 3</label><input type="text" id="orM2" list="orList" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+      <datalist id="orList"></datalist>
+      <div class="btns one" style="margin-bottom:12px"><button type="button" class="btn" id="btnOrPick">✨ Otomatik 3 model seç</button></div>
+      <div class="btns one" style="margin-bottom:12px"><button type="button" class="btn" id="btnOrList">🔄 Güncel ücretsiz modelleri listele</button></div>
+      <div class="note" id="orOut" style="display:none;white-space:pre-wrap;margin-bottom:12px"></div>
     </div>
 
     <div class="sec">
@@ -568,7 +715,7 @@ const PERSONAS = [
 
 const DEF = {
   provider:"gemini", geminiKey:"", openaiKey:"", geminiModel:"gemini-2.5-flash", openaiModel:"gpt-4o-mini", geminiCustom:"", openaiCustom:"",
-  fallback:true, lang:"tr-TR", ttsVoice:"", ttsRate:1, autoSpeak:false, theme:"cyber", persona:"general", extra:"", accent:"", exportKeys:true, creativity:1, customPersonas:[]
+  fallback:true, lang:"tr-TR", ttsVoice:"", ttsRate:1, autoSpeak:false, theme:"cyber", persona:"general", extra:"", accent:"", exportKeys:true, creativity:1, council:false, orPicked:false, orKey:"", orModels:["meta-llama/llama-3.3-70b-instruct:free","qwen/qwen3-coder:free","openai/gpt-oss-120b:free"], customPersonas:[]
 };
 
 /* ================= Durum ================= */
@@ -791,7 +938,7 @@ function welcomeHtml(c){
   const g = hr < 5 ? "İyi geceler" : hr < 12 ? "Günaydın" : hr < 18 ? "İyi günler" : "İyi akşamlar";
   return '<div class="welcome" id="welcome"><svg class="big" viewBox="0 0 64 64" fill="none"><path d="M32 4 56 18v28L32 60 8 46V18L32 4Z" stroke="#00ff9d" stroke-width="3" fill="#06130e"/><path d="M32 4v28m0 0L8 18m24 14 24-14M32 32v28" stroke="#8ab4ff" stroke-width="1.6" opacity=".8"/><rect x="25" y="25" width="14" height="14" rx="3" fill="#00ff9d"/></svg>' +
     "<h1>" + g + ", <span>ne yapalım?</span></h1><p>" + esc(p.icon + " " + p.name) + " modundasın. Yaz, fotoğraf çek veya dosya ekle.</p>" +
-    '<div class="cards">' + (p.starters || []).map((s, i) => '<button type="button" class="st" data-st="' + i + '"><span class="i">' + s.i + "</span><b>" + esc(s.t) + "</b><small>" + esc(s.d || "") + "</small></button>").join("") + "</div></div>";
+    '<div class="cards">' + (p.starters || []).map((s, i) => '<button type="button" class="st" data-st="' + i + '"><span class="i">' + s.i + "</span><b>" + esc(s.t) + "</b><small>" + esc(s.d || "") + "</small></button>").join("") + '</div><div style="text-align:center;margin-top:14px"><button type="button" class="tchip" data-guide="1">📖 Kurulum rehberi</button></div></div>';
 }
 
 function buildRow(m, streaming){
@@ -804,11 +951,12 @@ function buildRow(m, streaming){
 }
 function fillRow(row, m, streaming){
   const b = row.querySelector(".bubble"); let h = "";
-  if(m.images && m.images.length) h += '<div class="thumbs">' + m.images.map(u => '<img src="' + u + '" alt="ek">').join("") + "</div>";
+  if(m.images && m.images.length) h += '<div class="thumbs' + (m.gen ? ' gen' : '') + '">' + m.images.map(u => '<img src="' + u + '" alt="ek">').join("") + "</div>";
   if(m.files && m.files.length) h += "<div>" + m.files.map(f => '<span class="chip">' + (f.kind === "pdf" ? "📕" : "📄") + ' <span class="n">' + esc(f.name) + "</span></span>").join("") + "</div>";
   if(m.role === "user"){ if(m.text) h += '<div class="utxt">' + esc(m.text) + "</div>"; }
   else if(streaming && !m.text) h += '<span class="dots"><i></i><i></i><i></i></span>';
   else h += '<div class="md">' + md(m.text || "") + "</div>";
+  if(m.council && !streaming) h += '<details class="cdet"><summary>🧠 Konsey taslakları (' + m.council.filter(x => x.ok).length + "/" + m.council.length + ' model cevap verdi)</summary>' + m.council.map(x => '<div class="cd ' + (x.ok ? "ok" : "bad") + '"><b>' + (x.ok ? "✓ " : "✗ ") + esc(x.name) + "</b>" + (x.ok ? "<pre>" + esc(x.t) + "</pre>" : "<div>" + esc(x.err || "cevap yok") + "</div>") + "</div>").join("") + "</details>";
   if(m.note) h += '<div class="note2">' + esc(m.note) + "</div>";
   if(!streaming){
     const c = cur(), last = c && c.messages[c.messages.length - 1] === m;
@@ -872,7 +1020,7 @@ function updateHeader(){
   const c = cur(), s = S.settings, p = persona(c.persona);
   $("modelLbl").textContent = modelLabel(s.provider);
   $("personaLbl").innerHTML = esc(p.icon) + '<span class="pn"> ' + esc(p.name) + "</span>";
-  $("chipTts").classList.toggle("on", s.autoSpeak);
+  $("chipTts").classList.toggle("on", s.autoSpeak); $("chipCouncil").classList.toggle("on", !!s.council); $("chipCouncil").textContent = s.council ? "🧠 Konsey: AÇIK" : "🧠 Konsey: kapalı";
   $("btnSend").innerHTML = busy ? STOP_ICON : SEND_ICON;
   $("btnSend").classList.toggle("stop", busy);
   $("btnSend").title = busy ? "Durdur" : "Gönder";
@@ -1271,6 +1419,128 @@ function friendly(e){
   return m;
 }
 
+
+/* ================= Konsey modu (3 açık kaynak model + birleştirici) ================= */
+const orKey = () => (S.settings.orKey || "").replace(/[^\x21-\x7E]/g, "");
+const shortName = m => String(m).split("/").pop().replace(/:free$/, "");
+function councilActive(){ const s = S.settings; return !!(s.council && orKey()); }
+function councilMessages(chat){
+  const sys = buildSystem(chat), out = [];
+  history(chat).forEach(h => {
+    const m = h.m; let t = msgText(m);
+    if(m.role === "user" && ((m.images && m.images.length) || (m.pdfs && m.pdfs.length))) t += "\n[Kullanıcı bir görsel/PDF ekledi; sen göremiyorsun.]";
+    if(!t.trim()) return;
+    out.push({role:m.role === "user" ? "user" : "assistant", content:t});
+  });
+  const fi = out.findIndex(x => x.role === "user");
+  if(fi >= 0) out[fi].content = sys + "\n\n---\n\n" + out[fi].content; else out.unshift({role:"user", content:sys});
+  return out;
+}
+async function orAsk(model, msgs, signal, maxTok){
+  const c = new AbortController(); let timedOut = false;
+  const tm = setTimeout(() => { timedOut = true; c.abort(); }, 70000);
+  const onAbort = () => c.abort(); signal.addEventListener("abort", onAbort, {once:true});
+  try{
+    const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {method:"POST",
+      headers:{"Content-Type":"application/json", "Authorization":"Bearer " + orKey(), "X-Title":"xrtkoyunblok AI"},
+      body:JSON.stringify({model:model, messages:msgs, temperature:temp(), max_tokens:maxTok || 1500}), signal:c.signal});
+    let d = null; try{ d = await res.json(); }catch(_){}
+    if(!res.ok) throw new ApiErr((d && d.error && (d.error.message || d.error.code)) || ("HTTP " + res.status), res.status, false);
+    const t = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
+    if(!t || !String(t).trim()) throw new ApiErr((d && d.error && d.error.message) || "Boş cevap", 0, false);
+    return String(t).trim();
+  }catch(e){
+    if(signal.aborted){ const a = new Error("abort"); a.name = "AbortError"; throw a; }
+    if(timedOut) throw new ApiErr("Zaman aşımı", 0, false);
+    throw e;
+  }finally{ clearTimeout(tm); signal.removeEventListener("abort", onAbort); }
+}
+async function orFreeList(){
+  const r = await fetch("https://openrouter.ai/api/v1/models"); if(!r.ok) throw new Error("HTTP " + r.status);
+  const d = await r.json();
+  return (d.data || []).filter(x => /:free$/.test(x.id) && !/embed|rerank|decider|toolcall|guard|moderation/i.test(x.id) && (!x.architecture || !x.architecture.output_modalities || x.architecture.output_modalities.indexOf("text") >= 0)).map(x => x.id);
+}
+async function autoPickFree(){
+  const ids = await orFreeList(), good = ids.filter(id => !/lfm|nano|tiny|1\.7b|lightning/i.test(id)), pool = good.length >= 3 ? good : ids, pick = [], seen = {};
+  pool.forEach(id => { const v = id.split("/")[0]; if(pick.length < 3 && !seen[v]){ seen[v] = 1; pick.push(id); } });
+  pool.forEach(id => { if(pick.length < 3 && pick.indexOf(id) < 0) pick.push(id); });
+  if(pick.length){ S.settings.orModels = pick; [0, 1, 2].forEach(i => { const e = $("orM" + i); if(e) e.value = pick[i] || ""; }); }
+  S.settings.orPicked = true; setDirty(true);
+  return {ids:ids, pick:pick};
+}
+async function councilDrafts(chat, am, signal, show){
+  if(!S.settings.orPicked){ show("🧠 **Güncel ücretsiz modeller aranıyor…**"); try{ await autoPickFree(); }catch(_){} }
+  const models = (S.settings.orModels || []).map(x => String(x || "").trim()).filter(Boolean).slice(0, 3);
+  if(!models.length) throw new ApiErr("Konsey için model adı yok. Ayarlar > Konsey bölümüne yaz.", 0, false);
+  const msgs = councilMessages(chat), res = models.map(() => null); let done = 0;
+  const draw = () => show("🧠 **Konsey toplanıyor…** (" + done + "/" + models.length + ")\n" + models.map((m, i) => (res[i] ? (res[i].ok ? "✓ " : "✗ ") : "⏳ ") + shortName(m)).join("\n"));
+  draw();
+  await Promise.all(models.map((m, i) => orAsk(m, msgs, signal).then(t => { res[i] = {ok:true, t:t}; }, e => {
+    if(e && e.name === "AbortError") throw e; res[i] = {ok:false, err:(e && e.message) || String(e), status:e && e.status};
+  }).then(() => { done++; draw(); })));
+  const good = res.map((r, i) => r && r.ok ? {name:shortName(models[i]), model:models[i], t:r.t} : null).filter(Boolean);
+  if(!good.length){
+    const errs = res.map((r, i) => r && !r.ok ? shortName(models[i]) + ": " + String(r.err).slice(0, 110) : "").filter(Boolean);
+    const st = res.find(r => r && !r.ok) || {};
+    throw new ApiErr("Konsey modellerinin hiçbiri cevap vermedi.\n" + errs.join("\n") + (st.status === 401 ? "\nOpenRouter anahtarını kontrol et." : st.status === 429 ? "\nÜcretsiz limit dolmuş olabilir; biraz bekle." : "\nÇözüm: Ayarlar > Konsey > \"✨ Otomatik 3 model seç\" düğmesine bas."), 0, false);
+  }
+  const lastU = chat.messages.slice().reverse().find(m => m.role === "user");
+  const drafts = good.map((g, i) => "Taslak " + (i + 1) + " (" + g.name + "):\n" + g.t.slice(0, 6000)).join("\n\n");
+  const ask = (lastU.text || "") + "\n\n---\n[KONSEY TASLAKLARI — kullanıcı bunları görmüyor]\n" + drafts + "\n---\nYukarıdaki taslakları dikkatle değerlendir. Çelişen yerleri kendi bilginle doğrula, hatalı olanları at, eksikleri tamamla ve kullanıcının asıl sorusuna tek, net ve eksiksiz bir cevap yaz. Taslakların varlığından hiç bahsetme.";
+  const tmp = Object.assign({}, chat, {messages:chat.messages.filter(m => m !== am).map(m => m === lastU ? Object.assign({}, m, {text:ask}) : m)});
+  const detail = models.map((m, i) => ({name:shortName(m), ok:!!(res[i] && res[i].ok), t:(res[i] && res[i].ok) ? res[i].t.slice(0, 3000) : "", err:(res[i] && !res[i].ok) ? String(res[i].err).slice(0, 200) : ""}));
+  const info = "\n\n*🧠 Konsey: " + models.map((m, i) => shortName(m) + (res[i] && res[i].ok ? " ✓" : " ✗")).join(" · ") + "*";
+  if(!buildAttempts().length){      // Gemini/OpenAI anahtarı yok: birleştirmeyi çalışan açık kaynak modellerden biri yapar
+    show("🧠 **Cevaplar birleştiriliyor…**");
+    const sm = councilMessages(tmp); let txt = "", used = "";
+    for(const g of good){ try{ txt = await orAsk(g.model, sm, signal, 2500); used = g.model; break; }catch(e){ if(e && e.name === "AbortError") throw e; } }
+    if(!txt) throw new ApiErr("Cevaplar birleştirilemedi. Ücretsiz modeller yoğun olabilir; biraz sonra tekrar dene.", 0, false);
+    return {done:true, text:txt, model:used, info:info, detail:detail};
+  }
+  return {chat:tmp, info:info, detail:detail};
+}
+
+/* ================= Resim oluşturma (Pollinations, anahtarsız) ================= */
+function parseImg(t){
+  t = (t || "").trim(); if(!t || t.length > 600) return null; let m;
+  if((m = t.match(/^(?:\/(?:resim|görsel|img)|(?:resim|görsel|fotoğraf|foto|logo|poster|afiş)\s*(?:çiz|oluştur|yap|üret)\w*)\s*[:\-]?\s+(.{3,})$/i))) return m[1].trim();
+  if((m = t.match(/^(.{3,}?)\s+(?:resmi|görseli|fotoğrafı|logosu|posteri)\s*(?:çiz|oluştur|yap|üret)\w*$/i))) return m[1].trim();
+  return null;
+}
+async function quickText(prompt){
+  try{
+    if(keyOf("gemini")){
+      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + GEM_CHAIN[1] + ":generateContent", {method:"POST",
+        headers:{"Content-Type":"application/json", "x-goog-api-key":keyOf("gemini")}, body:JSON.stringify({contents:[{role:"user", parts:[{text:prompt}]}]})});
+      if(r.ok){ const d = await r.json(); const t = d.candidates[0].content.parts.map(p => p.text || "").join("").trim(); if(t) return t; }
+    }
+    if(keyOf("openai")){
+      const r = await fetch("https://api.openai.com/v1/chat/completions", {method:"POST", headers:{"Content-Type":"application/json", "Authorization":"Bearer " + keyOf("openai")},
+        body:JSON.stringify({model:"gpt-4o-mini", messages:[{role:"user", content:prompt}]})});
+      if(r.ok){ const d = await r.json(); const t = d.choices[0].message.content.trim(); if(t) return t; }
+    }
+  }catch(_){}
+  return "";
+}
+async function runImage(text, prompt){
+  const chat = cur(), um = {id:uid(), role:"user", text:text, ts:Date.now(), cmd:true};
+  const am = {id:uid(), role:"assistant", ts:Date.now(), cmd:true, gen:true, text:"🎨 **Resim hazırlanıyor…** Bu 10-60 saniye sürebilir."};
+  chat.messages.push(um, am); chat.updated = Date.now();
+  if(chat.title === "Yeni sohbet") chat.title = text.slice(0, 48);
+  input.value = ""; autoGrow(); saveDraft();
+  const wel = $("welcome"); if(wel) wel.remove();
+  wrap.appendChild(buildRow(um)); const row = buildRow(am); wrap.appendChild(row); scrollDown(); renderList(); setDirty(true);
+  const refresh = () => { fillRow(row, am, false); scrollDown(); setDirty(true); };
+  let en = await quickText("Translate and expand this into one vivid English text-to-image prompt (max 50 words). Output only the prompt, nothing else.\n\n" + prompt);
+  if(!en) en = prompt; en = en.replace(/^["'`\s]+|["'`\s]+$/g, "").slice(0, 400);
+  const url = "https://image.pollinations.ai/prompt/" + encodeURIComponent(en) + "?width=768&height=768&seed=" + Math.floor(Math.random() * 1e6);
+  const img = new Image(); let finished = false;
+  const tm = setTimeout(() => { if(!finished){ finished = true; am.gen = false; am.text = "⚠ Resim zamanında gelmedi. Ücretsiz servis yoğun olabilir; 1 dakika sonra tekrar dene."; refresh(); } }, 120000);
+  img.onload = () => { if(finished) return; finished = true; clearTimeout(tm); am.images = [url]; am.text = "🎨 **Resim hazır.** [⬇ Büyük aç / kaydet](" + url + ")\n\n*İstek: " + en.replace(/\*/g, "") + "*"; refresh(); };
+  img.onerror = () => { if(finished) return; finished = true; clearTimeout(tm); am.gen = false; am.text = "⚠ Resim oluşturulamadı. Ücretsiz servis aynı anda tek resme ve yaklaşık 45 saniye arayla izin veriyor; biraz bekleyip tekrar dene."; refresh(); };
+  img.src = url;
+}
+
 /* ================= Sohbet akışı ================= */
 async function generate(chat){
   busy = true; ctrl = new AbortController(); updateHeader();
@@ -1281,12 +1551,24 @@ async function generate(chat){
   const paint = () => { raf = 0; const st = nearBottom(); fillRow(row, am, true); if(st) scrollDown(); };
   const onDelta = t => { am.text += t; if(!raf) raf = requestAnimationFrame(paint); };
   const attempts = buildAttempts(); let err = null, ok = false, aborted = false;
+  let apiChat = chat, councilInfo = "", councilErr = null;
+  const show = t => { am.text = ""; onDelta(t); };
   try{
-    for(let i = 0; i < attempts.length; i++){
+    if(councilActive()){
+      try{
+        const c = await councilDrafts(chat, am, ctrl.signal, show);
+        am.council = c.detail; if(c.done){ am.text = c.text + c.info; am.model = c.model; ok = true; } else { apiChat = c.chat; councilInfo = c.info; }
+      }catch(e){
+        if(e && e.name === "AbortError") aborted = true;
+        else { councilErr = e; if(attempts.length) toast("🧠 Konsey çalışmadı: " + ((e && e.message) || e) + " Normal cevaba geçiliyor.", 7000); }
+      }
+      if(!aborted && !ok) am.text = "";
+    }
+    for(let i = 0; !aborted && !ok && i < attempts.length; i++){
       const at = attempts[i]; err = null;
       try{
-        if(at.provider === "gemini") await streamGemini(at, chat, am, ctrl.signal, onDelta); else await streamOpenAI(at, chat, am, ctrl.signal, onDelta);
-        am.model = at.model; ok = true;
+        if(at.provider === "gemini") await streamGemini(at, apiChat, am, ctrl.signal, onDelta); else await streamOpenAI(at, apiChat, am, ctrl.signal, onDelta);
+        am.model = at.model; ok = true; if(councilInfo) am.text += councilInfo;
         if(i > 0) toast("Seçili model yanıt vermedi; " + at.model + " ile cevaplandı.", 4500);
         break;
       }catch(e){
@@ -1295,6 +1577,7 @@ async function generate(chat){
       }
     }
   }catch(e){ if(e && e.name === "AbortError") aborted = true; else err = e; }
+  if(!ok && !aborted && !err && councilErr) err = councilErr;
   if(raf) cancelAnimationFrame(raf);
   busy = false; ctrl = null;
   if(aborted){
@@ -1355,8 +1638,8 @@ function runCmd(text, cmd){
 async function send(){
   if(busy) return;
   const text = input.value.trim(); if(!text && !pending.length) return;
-  if(text && !pending.length){ const cmd = parseCmd(text); if(cmd){ runCmd(text, cmd); return; } }
-  if(!buildAttempts().length){ openSettings("secKeys"); toast("Önce bir API anahtarı gir."); return; }
+  if(text && !pending.length){ const cmd = parseCmd(text); if(cmd){ runCmd(text, cmd); return; } const ip = parseImg(text); if(ip){ runImage(text, ip); return; } }
+  if(!buildAttempts().length && !councilActive()){ openSettings("secKeys"); toast(orKey() ? "Gemini/OpenAI anahtarı yok. Sadece OpenRouter ile çalışmak için yazı kutusunun üstündeki 🧠 Konsey düğmesini aç." : "Önce bir API anahtarı gir.", 7000); return; }
   stopSpeak();
   const chat = cur();
   const um = {id:uid(), role:"user", text:text, ts:Date.now()};
@@ -1380,6 +1663,7 @@ function copyText(text, btn){
 }
 const EXT = {html:"html", htm:"html", svg:"svg", css:"css", js:"js", javascript:"js", ts:"ts", typescript:"ts", python:"py", py:"py", json:"json", java:"java", c:"c", cpp:"cpp", cs:"cs", csharp:"cs", php:"php", sh:"sh", bash:"sh", sql:"sql", md:"md", markdown:"md", xml:"xml", yaml:"yml", yml:"yml", go:"go", rust:"rs", rs:"rs", kotlin:"kt", swift:"swift", ruby:"rb", lua:"lua"};
 wrap.addEventListener("click", e => {
+  if(e.target.closest("[data-guide]")){ openSettings("secGuide"); return; }
   const cb = e.target.closest(".cb");
   if(cb){
     const code = cb.querySelector("pre").textContent, lang = (cb.querySelector(".cbh span").textContent || "").toLowerCase();
@@ -1404,7 +1688,7 @@ wrap.addEventListener("click", e => {
   else if(act === "regen"){
     if(busy) return; const last = chat.messages[chat.messages.length - 1];
     if(last && last.role === "assistant"){ chat.messages.pop(); const r = wrap.querySelector('[data-id="' + last.id + '"]'); if(r) r.remove(); }
-    if(chat.messages.length && chat.messages[chat.messages.length - 1].role === "user"){ if(!buildAttempts().length){ openSettings("secKeys"); return toast("Önce bir API anahtarı gir."); } generate(chat); }
+    if(chat.messages.length && chat.messages[chat.messages.length - 1].role === "user"){ if(!buildAttempts().length && !councilActive()){ openSettings("secKeys"); return toast("Önce bir API anahtarı gir."); } generate(chat); }
   }
   else if(act === "edit"){
     if(busy) return toast("Önce cevabı durdur.");
@@ -1446,7 +1730,7 @@ function pinStat(){
 function syncSettingsUI(){
   const s = S.settings;
   $("geminiKey").value = s.geminiKey; $("openaiKey").value = s.openaiKey; $("geminiCustom").value = s.geminiCustom; $("openaiCustom").value = s.openaiCustom;
-  $("fallback").checked = !!s.fallback; $("extra").value = s.extra; $("lang").value = s.lang; $("ttsRate").value = s.ttsRate; $("rateVal").textContent = String(s.ttsRate);
+  $("fallback").checked = !!s.fallback; $("council").checked = !!s.council; $("orKey").value = s.orKey || ""; (s.orModels || []).forEach((m, i) => { const e = $("orM" + i); if(e) e.value = m; }); $("extra").value = s.extra; $("lang").value = s.lang; $("ttsRate").value = s.ttsRate; $("rateVal").textContent = String(s.ttsRate);
   $("exportKeys").checked = !!s.exportKeys;
   document.querySelectorAll("#provSeg button").forEach(b => b.classList.toggle("on", b.dataset.prov === s.provider));
   renderPList(); pinStat(); fillVoices(); applyTheme(); syncCreat(); syncAutosaveUI();
@@ -1465,6 +1749,25 @@ $("autosave").onchange = async e => {
 };
 $("clearDevice").onclick = async () => { if(!await uiConfirm("Bu cihazdaki otomatik kayıt silinsin mi? (Şu an açık olan sohbetler ekranda kalır; otomatik kayıt açıksa yeniden yazılır.)", "Sil")) return; await Store.del("state"); lastSaved = 0; syncAutosaveUI(); toast("Cihazdaki kayıt silindi."); };
 $("fallback").onchange = e => { S.settings.fallback = e.target.checked; setDirty(true); };
+$("council").onchange = e => { S.settings.council = e.target.checked; setDirty(true); updateHeader(); };
+$("orKey").oninput = e => { S.settings.orKey = e.target.value; setDirty(true); };
+[0, 1, 2].forEach(i => { $("orM" + i).oninput = e => { const a = (S.settings.orModels || []).slice(); while(a.length < 3) a.push(""); a[i] = e.target.value.trim(); S.settings.orModels = a; setDirty(true); }; });
+$("chipCouncil").onclick = () => { if(!S.settings.council && !orKey()){ openSettings("secCouncil"); return toast("Önce OpenRouter anahtarını gir, sonra Konsey'i aç."); } S.settings.council = !S.settings.council; $("council").checked = S.settings.council; updateHeader(); setDirty(true); toast(S.settings.council ? "🧠 Konsey modu açık: her soru 3 modele sorulur." : "Konsey modu kapalı.", 2600); };
+$("chipImg").onclick = () => { input.value = "Resim çiz: "; autoGrow(); input.focus(); };
+$("btnOrPick").onclick = async () => {
+  const out = $("orOut"); out.style.display = "block"; out.textContent = "Ücretsiz modeller aranıyor…";
+  try{ const r = await autoPickFree(); out.textContent = r.pick.length ? "Seçildi:\n" + r.pick.join("\n") + "\n\n(Toplam " + r.ids.length + " ücretsiz model var.)" : "Ücretsiz model bulunamadı."; }
+  catch(e){ out.textContent = "Liste alınamadı: " + ((e && e.message) || e); }
+};
+$("btnOrList").onclick = async () => {
+  const out = $("orOut"); out.style.display = "block"; out.textContent = "Liste getiriliyor…";
+  try{
+    const r = await fetch("https://openrouter.ai/api/v1/models"); if(!r.ok) throw new Error("HTTP " + r.status);
+    const d = await r.json(); const ids = (d.data || []).map(x => x.id).filter(id => /:free$/.test(id) && !/embed|rerank|decider|toolcall/i.test(id));
+    $("orList").innerHTML = ids.map(id => '<option value="' + id.replace(/"/g, "") + '">').join("");
+    out.textContent = ids.length ? "Ücretsiz modeller (" + ids.length + "). Kutuya dokunup listeden seçebilirsin:\n" + ids.slice(0, 40).join("\n") : "Ücretsiz model bulunamadı.";
+  }catch(e){ out.textContent = "Liste alınamadı: " + ((e && e.message) || e) + ". Model adlarını elle yazabilirsin."; }
+};
 $("exportKeys").onchange = e => { S.settings.exportKeys = e.target.checked; setDirty(true); };
 $("lang").onchange = e => { S.settings.lang = e.target.value; setDirty(true); fillVoices(); };
 $("ttsVoice").onchange = e => { S.settings.ttsVoice = e.target.value; setDirty(true); };
@@ -1543,7 +1846,7 @@ function snapshot(forStore){
   const keep = c => c.messages.length || c.draft;
   const st = {settings:JSON.parse(JSON.stringify(S.settings)), current:S.current, notes:S.notes || "", savedAt:Date.now(),
     chats:JSON.parse(JSON.stringify(S.chats.filter(keep)))};
-  if(!forStore && !st.settings.exportKeys){ st.settings.geminiKey = ""; st.settings.openaiKey = ""; }
+  if(!forStore && !st.settings.exportKeys){ st.settings.geminiKey = ""; st.settings.openaiKey = ""; st.settings.orKey = ""; }
   st.chats.forEach(c => { c.messages = c.messages.filter(m => !m.error); });
   st.chats = st.chats.filter(keep);
   if(!st.chats.find(c => c.id === st.current)) st.current = st.chats[0] ? st.chats[0].id : null;
