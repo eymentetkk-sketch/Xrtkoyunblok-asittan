@@ -443,7 +443,7 @@ body.bookopen #bookPanel{transform:none;visibility:visible}
 #jarvis{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;background:radial-gradient(ellipse at 50% 30%,rgba(8,16,30,.97),rgba(2,5,10,.99));color:var(--text);opacity:0;transition:opacity .5s ease}
 #jarvis.show{display:flex}#jarvis.vis{opacity:1}
 #jvTop{display:flex;align-items:center;gap:8px;padding:calc(10px + var(--sat)) 12px 8px;flex-wrap:wrap}
-#jvTop b{font-size:15px;letter-spacing:.14em}#jvTop .sp{flex:1}
+#jvTop b{font-size:15px;letter-spacing:.14em}#jvName{width:104px;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:5px 10px;font:inherit;font-size:12.5px;outline:none}#jvTop .sp{flex:1}
 #jvTop button,.jvTg{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;cursor:pointer}
 .jvTg.on{border-color:var(--neon2);color:var(--neon2)}
 #jvMain{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding:0 14px;gap:8px}
@@ -1114,7 +1114,7 @@ body.locked #app{opacity:0;transition:opacity 2s ease}
 </div></div>
 <div id="awake" role="alertdialog" aria-label="Orada mısın?"><div class="aw-card"><div class="aw-ic">👋</div><h3>Orada mısın?</h3><p>Bir süredir işlem yapılmadı.</p><button type="button" id="awYes">Buradayım</button></div></div>
 <div id="jarvis" role="dialog" aria-modal="true" aria-label="Jarvis" aria-hidden="true">
-  <div id="jvTop"><b>JARVIS</b><span class="sp"></span><button type="button" class="jvTg" id="jvWakeTg" title="Sadece 'Jarvis' deyince komutları dinle">👂 “Jarvis” diyince</button><button type="button" class="jvTg" id="jvVoiceTg" title="Cevapları sesli oku">🔊 Sesli cevap</button><button type="button" id="jvClose" aria-label="Kapat">✕ Kapat</button></div>
+  <div id="jvTop"><b id="jvTitle">JARVIS</b><input id="jvName" type="text" maxlength="20" placeholder="Ad: Jarvis" title="Asistanın adı (uyandırma kelimesi)" autocomplete="off"><span class="sp"></span><button type="button" class="jvTg" id="jvWakeTg" title="Sadece 'Jarvis' deyince komutları dinle">👂 “Jarvis” diyince</button><button type="button" class="jvTg" id="jvVoiceTg" title="Cevapları sesli oku">🔊 Sesli cevap</button><button type="button" id="jvClose" aria-label="Kapat">✕ Kapat</button></div>
   <div id="jvMain"><canvas id="jvOrb" width="560" height="560"></canvas><div id="jvStat"></div><div id="jvLog" aria-live="polite"></div><div id="jvLinks"></div></div>
   <div id="jvBot"><input id="jvIn" type="text" placeholder="Yaz ya da mikrofona konuş… (örn. youtube'da müzik ara)" enterkeyhint="send" autocomplete="off"><button type="button" id="jvMic" title="Mikrofon" aria-label="Mikrofon">🎙</button><button type="button" id="jvSend" aria-label="Gönder">➤</button></div>
 </div>
@@ -1254,7 +1254,7 @@ const PERSONAS = [
 
 const DEF = {
   provider:"gemini", geminiKey:"", openaiKey:"", geminiModel:"gemini-2.5-flash", openaiModel:"gpt-4o-mini", geminiCustom:"", openaiCustom:"",
-  fallback:true, lang:"tr-TR", ttsVoice:"", ttsRate:1, ttsPitch:1, waitFx:true, fxStyle:"gemini", fxVer:3, waitPin:"", waitWork:false, waitMin:4, waitAsk:25, waitAsked:false, jvWake:true, jvVoice:true, bubClear:true, bubA:0.4, webGround:true, bookActive:"", fxOutro:true, fxHide:"research", fxTheme:false, fxOutroSec:4, layMode:"auto", fxSpeed:1, fxWarm:true, fxCore:"#ff8a1f", fxC1:"", fxC2:"", fxDensity:1, fxSide:true, fxIdle:true, fxIdleC1:"#2b7bff", fxIdleC2:"#6fb8ff", fxOpIdle:0.8, fxOpWait:1, fxOrb:true, fxGlass:true, ownTts:false, ownVoice:"tr+m3", ownPitch:40, ownSpeed:150, ownWarm:8, ownReverb:14, ttsVol:1, ttsGap:280, ttsProsody:true, ttsProfile:null, autoSpeak:false, theme:"cyber", persona:"general", extra:"", accent:"", exportKeys:true, creativity:1, council:false, imgEngine:"auto", cfUrl:"", cfSecret:"", imgLimit:100, imgUsed:{d:"",n:0}, gModel:"gemini-2.5-flash-image", pKey:"", pModel:"flux", imgStyle:"", imgRatio:"1:1", imgQuality:false, orPicked:false, orKey:"", orModels:["meta-llama/llama-3.3-70b-instruct:free","qwen/qwen3-coder:free","openai/gpt-oss-120b:free"], customPersonas:[]
+  fallback:true, lang:"tr-TR", ttsVoice:"", ttsRate:1, ttsPitch:1, waitFx:true, fxStyle:"gemini", fxVer:3, waitPin:"", waitWork:false, waitMin:4, waitAsk:25, waitAsked:false, jvWake:true, jvName:"", jvVoice:true, bubClear:true, bubA:0.4, webGround:true, bookActive:"", fxOutro:true, fxHide:"research", fxTheme:false, fxOutroSec:4, layMode:"auto", fxSpeed:1, fxWarm:true, fxCore:"#ff8a1f", fxC1:"", fxC2:"", fxDensity:1, fxSide:true, fxIdle:true, fxIdleC1:"#2b7bff", fxIdleC2:"#6fb8ff", fxOpIdle:0.8, fxOpWait:1, fxOrb:true, fxGlass:true, ownTts:false, ownVoice:"tr+m3", ownPitch:40, ownSpeed:150, ownWarm:8, ownReverb:14, ttsVol:1, ttsGap:280, ttsProsody:true, ttsProfile:null, autoSpeak:false, theme:"cyber", persona:"general", extra:"", accent:"", exportKeys:true, creativity:1, council:false, imgEngine:"auto", cfUrl:"", cfSecret:"", imgLimit:100, imgUsed:{d:"",n:0}, gModel:"gemini-2.5-flash-image", pKey:"", pModel:"flux", imgStyle:"", imgRatio:"1:1", imgQuality:false, orPicked:false, orKey:"", orModels:["meta-llama/llama-3.3-70b-instruct:free","qwen/qwen3-coder:free","openai/gpt-oss-120b:free"], customPersonas:[]
 };
 
 /* ================= Durum ================= */
@@ -3070,7 +3070,7 @@ else setTimeout(() => { if(!navigator.webdriver && !S.settings.waitAsked && !wai
 const JV = {on:false, rec:null, mic:false, state:"idle", awake:0, hist:[], speaking:false, working:false, raf:0, t0:0, amp:0};
 const JV_SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const jvTr = x => String(x || "").toLocaleLowerCase("tr").replace(/[’'`´]/g, "'").trim();
-function jvState(st, txt){ JV.state = st; const el = $("jvStat"); if(el) el.textContent = txt != null ? txt : ({idle:"Hazır", listen:JV.mic ? ((S.settings.jvWake !== false && Date.now() > JV.awake) ? "“Jarvis” de, dinliyorum…" : "Dinliyorum…") : "Mikrofon kapalı · yazabilirsin", think:"Düşünüyorum…", speak:"Konuşuyorum…"}[st] || ""); }
+function jvState(st, txt){ JV.state = st; const el = $("jvStat"); if(el) el.textContent = txt != null ? txt : ({idle:"Hazır", listen:JV.mic ? ((S.settings.jvWake !== false && Date.now() > JV.awake) ? "“" + jvName() + "” de, dinliyorum…" : "Dinliyorum…") : "Mikrofon kapalı · yazabilirsin", think:"Düşünüyorum…", speak:"Konuşuyorum…"}[st] || ""); }
 function jvLog(who, text){ const l = $("jvLog"), d = document.createElement("div"); d.className = "jl " + who; d.textContent = text; l.appendChild(d); while(l.children.length > 40) l.firstChild.remove(); l.scrollTop = l.scrollHeight; if(who === "me") JV.hist.push({r:"user", t:text}); else JV.hist.push({r:"model", t:text}); if(JV.hist.length > 12) JV.hist.shift(); }
 function jvLinkCard(url, label, auto){
   const box = $("jvLinks"), d = document.createElement("div"); d.className = "jk";
@@ -3101,11 +3101,13 @@ function jvMicSet(on){
   if(on && !JV_SR){ jvState("idle", "Bu tarayıcı sesli dinlemeyi desteklemiyor (Chrome/Edge kullan). Yazarak devam edebilirsin."); return; }
   JV.mic = on; $("jvMic").classList.toggle("on", on); if(on){ primeSpeech(); jvListen(); } else { jvPause(); jvState("idle"); }
 }
-const JV_WAKE = /(?:^|\s)(?:[jcç]ar+vis|jarviz|çarvis|carvis|jarvıs|harvis)[\s,.!?:]*/i;
+const jvName = () => (S.settings.jvName || "").trim().slice(0, 20) || "Jarvis";
+let JV_WAKE = null;
+function jvWakeRe(){ const n = jvName(), base = "[jcç]ar+vis|jarviz|jarvıs|harvis"; const own = n.toLocaleLowerCase("tr").replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); JV_WAKE = new RegExp("(?:^|\\s)(?:" + (/^jarvis$/i.test(n) ? base : own + "|" + own.replace(/\\s+/g, "\\s*")) + ")[\\s,.!?:]*", "i"); }
 function jvHeard(txt){
   txt = String(txt || "").trim(); if(!txt) return; const now = Date.now(); wAct();
   if(S.settings.jvWake !== false){
-    const m = txt.match(JV_WAKE);
+    if(!JV_WAKE) jvWakeRe(); const m = txt.match(JV_WAKE);
     if(m){ const rest = txt.replace(JV_WAKE, " ").trim(); JV.awake = now + 14000; if(!rest){ jvSay("Buyur."); return; } txt = rest; }
     else if(now > JV.awake) return;
   }
@@ -3130,14 +3132,40 @@ function jvRoutes(t){
   }
   return out;
 }
+async function jvAsk(ask){
+  const errs = [], clean = x => String(x || "").trim(), tm = () => AbortSignal.timeout(25000);
+  if(keyOf("gemini")){
+    for(const mdl of GEM_CHAIN){
+      try{ const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + mdl + ":generateContent", {method:"POST", headers:{"Content-Type":"application/json", "x-goog-api-key":keyOf("gemini")}, signal:tm(), body:JSON.stringify({contents:[{role:"user", parts:[{text:ask}]}]})});
+        const d = await r.json().catch(() => null);
+        if(r.ok){ const x = clean(d && d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts ? d.candidates[0].content.parts.filter(q => !q.thought).map(q => q.text || "").join("") : ""); if(x) return {text:x}; errs.push("Gemini boş cevap verdi"); }
+        else { errs.push("Gemini " + r.status + (d && d.error && d.error.message ? ": " + String(d.error.message).slice(0, 90) : "")); if(r.status === 400 || r.status === 401 || r.status === 403) break; }
+      }catch(e){ errs.push("Gemini bağlantı hatası"); break; }
+    }
+  }
+  if(keyOf("openai")){
+    try{ const r = await fetch("https://api.openai.com/v1/chat/completions", {method:"POST", signal:tm(), headers:{"Content-Type":"application/json", "Authorization":"Bearer " + keyOf("openai")}, body:JSON.stringify({model:"gpt-4o-mini", messages:[{role:"user", content:ask}]})});
+      const d = await r.json().catch(() => null); if(r.ok){ const x = clean(d && d.choices && d.choices[0].message.content); if(x) return {text:x}; } else errs.push("OpenAI " + r.status + (d && d.error && d.error.message ? ": " + String(d.error.message).slice(0, 80) : ""));
+    }catch(_){ errs.push("OpenAI bağlantı hatası"); }
+  }
+  const ms = (S.settings.orModels || []).map(x => String(x || "").trim()).filter(Boolean);
+  if(orKey() && ms.length){
+    for(const mdl of ms.slice(0, 2)){
+      try{ const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {method:"POST", signal:tm(), headers:{"Content-Type":"application/json", "Authorization":"Bearer " + orKey(), "X-Title":"xrtkoyunblok AI"}, body:JSON.stringify({model:mdl, messages:[{role:"user", content:ask}], max_tokens:400})});
+        const d = await r.json().catch(() => null); if(r.ok){ const x = clean(d && d.choices && d.choices[0].message.content); if(x) return {text:x}; } else errs.push("OpenRouter " + r.status);
+      }catch(_){ errs.push("OpenRouter bağlantı hatası"); }
+    }
+  }
+  return {text:"", errs:errs};
+}
 async function jvAI(t){
-  const hist = JV.hist.slice(-7, -1).map(h => (h.r === "user" ? "Kullanıcı: " : "Jarvis: ") + h.t).join("\n");
-  const ask = "Sen Jarvis adında, kısa ve net konuşan Türkçe sesli asistansın. Cevabın en fazla 3 cümle olsun; madde işareti, markdown, emoji ve bağlantı kullanma; sesli okunacak.\n" + (hist ? "Önceki konuşma:\n" + hist + "\n" : "") + "Kullanıcı: " + t + "\nJarvis:";
+  const hist = JV.hist.slice(-7, -1).map(h => (h.r === "user" ? "Kullanıcı: " : jvName() + ": ") + h.t).join("\n");
+  const ask = "Sen " + jvName() + " adında, kısa ve net konuşan Türkçe sesli asistansın. Cevabın en fazla 3 cümle olsun; madde işareti, markdown, emoji ve bağlantı kullanma; sesli okunacak.\n" + (hist ? "Önceki konuşma:\n" + hist + "\n" : "") + "Kullanıcı: " + t + "\n" + jvName() + ":";
   let out = "";
   if(/(kim|ne zaman|kaç|fiyat|haber|son durum|güncel|dolar|euro|altın|maç|skor|bugün|şu an|nedir|nerede|hakkında|kaçta|ne kadar)/i.test(t)){ const g = await geminiGrounded(ask); if(g && g.text) out = g.text; }
-  if(!out) out = await aiOnce(ask);
+  let er = null; if(!out){ const a = await jvAsk(ask); out = a.text; er = a.errs; }
   out = String(out || "").replace(/[*#_`>]/g, "").replace(/\s+/g, " ").trim();
-  return out || (buildAttempts().length ? "Şu an cevap alamadım, tekrar dener misin?" : "Yapay zekâ anahtarı girilmediği için sohbet edemiyorum. Ayarlardan Gemini anahtarını ekleyebilirsin. Site açma, saat ve hava gibi komutlar yine çalışıyor.");
+  return out || (buildAttempts().length ? "Cevap alamadım. Sebep: " + ((er && er.length ? er.slice(0, 2).join("; ") : "bilinmiyor")) + ". Ayarlar'da anahtarı kontrol et." : "Yapay zekâ anahtarı girilmediği için sohbet edemiyorum. Ayarlardan Gemini anahtarını ekleyebilirsin. Site açma, saat ve hava gibi komutlar yine çalışıyor.");
 }
 async function jvHandle(raw){
   const t = jvTr(raw).replace(/[.!?…,]+$/, "").trim(); if(!t) return;
@@ -3187,9 +3215,9 @@ function jvOpen(){
   if(JV.on) return; closePops(); toolsToggle(false); primeSpeech(); JV.on = true; JV.awake = 0; JV.t0 = performance.now();
   const el = $("jarvis"); el.classList.add("show"); el.setAttribute("aria-hidden", "false"); document.body.classList.add("jarvis"); requestAnimationFrame(() => el.classList.add("vis"));
   $("jvWakeTg").classList.toggle("on", S.settings.jvWake !== false); $("jvVoiceTg").classList.toggle("on", S.settings.jvVoice !== false);
-  $("jvLog").innerHTML = ""; $("jvLinks").innerHTML = ""; JV.hist = []; wakeSync(); jvState("idle");
+  $("jvLog").innerHTML = ""; $("jvLinks").innerHTML = ""; JV.hist = []; jvWakeRe(); jvNameUi(); wakeSync(); jvState("idle");
   cancelAnimationFrame(JV.raf); JV.raf = requestAnimationFrame(jvOrbDraw);
-  jvLog("jv", JV_SR ? "Merhaba, ben Jarvis. 🎙 düğmesine bas ve konuş; “Jarvis, youtube'da müzik ara” ya da “hava durumu İstanbul” gibi komutlar verebilirsin. Yazarak da kullanabilirsin." : "Merhaba, ben Jarvis. Bu tarayıcıda sesli dinleme yok, ama yazarak komut verebilirsin.");
+  jvLog("jv", JV_SR ? "Merhaba, ben " + jvName() + ". 🎙 düğmesine bas ve konuş; “" + jvName() + ", youtube'da müzik ara” ya da “hava durumu İstanbul” gibi komutlar verebilirsin. Yazarak da kullanabilirsin." : "Merhaba, ben " + jvName() + ". Bu tarayıcıda sesli dinleme yok, ama yazarak komut verebilirsin.");
   setTimeout(() => { try{ $("jvIn").focus({preventScroll:true}); }catch(_){} }, 400);
 }
 function jvClose(){
@@ -3198,6 +3226,9 @@ function jvClose(){
   setTimeout(() => { if(!JV.on) el.classList.remove("show"); }, 520); wakeSync();
 }
 function jvSubmit(){ const i = $("jvIn"), v = i.value.trim(); if(!v) return; i.value = ""; wAct(); JV.awake = Date.now() + 14000; if(JV.speaking){ stopSpeak(); JV.speaking = false; } jvHandle(v); }
+function jvNameUi(){ $("jvTitle").textContent = jvName().toLocaleUpperCase("tr"); $("jvName").value = (S.settings.jvName || ""); $("jvIn").placeholder = "Yaz ya da mikrofona konuş… (örn. youtube'da müzik ara)"; }
+$("jvName").onchange = () => { S.settings.jvName = $("jvName").value.trim().slice(0, 20); setDirty(true); jvWakeRe(); jvNameUi(); toast("Asistanın adı: " + jvName() + ". Artık “" + jvName() + "” diyince dinler.", 3500); };
+$("jvName").addEventListener("keydown", e => { if(e.key === "Enter") $("jvName").blur(); });
 $("jvClose").onclick = () => jvClose(); $("jvSend").onclick = jvSubmit; $("jvIn").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); jvSubmit(); } });
 $("jvMic").onclick = () => jvMicSet(!JV.mic);
 $("jvWakeTg").onclick = () => { S.settings.jvWake = S.settings.jvWake === false; setDirty(true); $("jvWakeTg").classList.toggle("on", S.settings.jvWake !== false); toast(S.settings.jvWake !== false ? "Artık “Jarvis” deyince dinleyecek." : "Artık söylediğin her şeyi komut sayacak.", 3000); jvState(JV.state); };
