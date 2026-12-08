@@ -166,6 +166,13 @@ body.sidehide #side{margin-left:calc(-1 * var(--side))}
 .tchip.off{opacity:.5}
 .tabs{flex:0 0 auto;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:10px 12px;border-bottom:1px solid var(--line);scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .tabs::-webkit-scrollbar{display:none}
+.tabs button.t2{display:none}.tabs.more button.t2{display:inline-block}
+.tabs button.tmore{border-style:dashed;color:var(--neon2)}
+.tabs button{min-height:40px;font-size:13.5px}
+@media(min-width:760px){#modal .sheet{width:min(860px,100%)}.tabs{flex-wrap:wrap;overflow:visible}}
+@media(hover:none),(max-width:640px){.tchip{min-height:42px;padding:9px 14px;font-size:13px}#tools{gap:8px}.ibtn{min-width:44px;min-height:44px}.cards .st{min-height:72px}.tbtn{min-height:42px}}
+#btnNova{font-size:16px}
+
 .tabs button{flex:0 0 auto;line-height:1.3;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:13px;white-space:nowrap;cursor:pointer}
 .tabs button.on{color:#031208;background:linear-gradient(135deg,var(--neon),var(--neon2));border-color:transparent;font-weight:700}
 .gstat{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
@@ -564,6 +571,7 @@ body.locked #app{opacity:0;transition:opacity 2s ease}
       <button class="tbtn primary" id="btnExport" type="button" title="Sohbetleri ve ayarları güncel bir .html dosyası olarak indir">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg><span class="full">Sohbeti İndir / Çıkış Yap</span>
       </button>
+      <button class="tbtn" id="btnNova" type="button" aria-label="Nova sesli asistan" title="Nova: sesli asistan">🤖</button>
       <button class="tbtn" id="btnSettings" type="button" aria-label="Ayarlar" title="Ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
     </header>
     <div id="studyBar"><span>📚 <b>Ders modu açık</b> · ekran kapanmaz · sorular web'de araştırılır</span><span class="sp"></span><button type="button" id="studyBook">📒 Defter</button><button type="button" id="studyOff">✕ Modu kapat</button></div>
@@ -626,6 +634,13 @@ body.locked #app{opacity:0;transition:opacity 2s ease}
   <div class="hd"><span><i class="orb"></i>⚙ AYARLAR</span><button type="button" id="btnCloseModal" aria-label="Kapat">×</button></div>
   <div class="tabs" id="stabs" role="tablist" aria-label="Ayar bölümleri"></div>
   <div class="bd">
+    <div class="sec" id="secNova" data-tab="nova">
+      <h4>🤖 Nova: sesli asistan <span class="badge-on" style="font-size:11px;font-weight:700;color:#031208;background:var(--neon);border-radius:999px;padding:2px 8px;margin-left:6px">AKTİF</span></h4>
+      <div class="note" style="margin-bottom:10px">Nova, siteyi sesle kontrol eder: site açar, arama yapar, hava/saat söyler, not defterini ve ayarları açar, sohbete yazıp cevabı okur, fotoğraflı ödev dosyası hazırlar. Adına seslenince (“Nova, …”) komutu alır. Ayrıntılı komut listesi <b>Kurulum</b> sekmesindeki “Nova” bölümünde.</div>
+      <div class="gstat" id="novaStat"></div>
+      <button type="button" class="btn" id="novaStart">🤖 Nova’yı başlat</button>
+      <div class="note" style="margin-top:10px">Mikrofon sadece <b>https</b> adresinde (GitHub Pages gibi) ve Chrome/Edge’de çalışır. Dosyayı bilgisayardan çift tıklayıp açarsan sadece yazarak kullanabilirsin. Sesi değiştirmek için <b>Görünüm → Ses</b> bölümündeki Cartesia kutusunu kullan.</div>
+    </div>
     <div class="sec" id="secGuide" data-tab="kurulum">
       <h4>📖 Kurulum</h4>
       <div class="gstat" id="gStatus"></div>
@@ -986,7 +1001,7 @@ body.locked #app{opacity:0;transition:opacity 2s ease}
     </div>
 
     <div class="sec" id="secVideo" data-tab="video">
-      <h4>🎬 Video</h4>
+      <h4>🎬 Video <span style="font-size:11px;font-weight:700;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:2px 8px;margin-left:6px">KISMEN · İSTEM HAZIRLAR</span></h4>
       <div class="note" style="margin-bottom:10px">Ücretsiz ve anahtarsız çağrılabilen bir video servisi yok. Bu yüzden iş bölümü şöyle: <b>burada</b> sahne sahne ayrıntılı video isteğini hazırlatırsın, <b>sitede</b> (ücretsiz kredi veren) videoya çevirirsin. Kredi miktarı ve giriş şartı sitelere göre değişir; güncel durumu sitede gör.</div>
       <div class="note" style="margin-bottom:10px"><b>Nasıl kullanılır:</b><br>1) Yazı kutusuna <b>Video yap: kırmızı spor araba çölde sürüyor</b> yaz. Uygulama sana İngilizce, sahne sahne bir video istemi hazırlar.<br>2) İstemi kopyala (📋), aşağıdaki sitelerden birini aç, yapıştır, oluştur.<br>3) Resimden video için: önce burada resim çiz, ⬇ İndir ile kaydet, sitede "image to video" ile yükle.</div>
       <div id="vidList" style="display:flex;flex-wrap:wrap;gap:8px"></div>
@@ -1016,6 +1031,12 @@ body.locked #app{opacity:0;transition:opacity 2s ease}
       <div class="field"><label class="l" for="ttsRate">Okuma hızı: <span id="rateVal">1</span>x</label><input type="range" id="ttsRate" min="0.5" max="1.6" step="0.05" value="1"></div>
       <div class="field"><label class="l" for="ttsPitch">Ses inceliği: <span id="pitchVal">1</span></label><input type="range" id="ttsPitch" min="0.3" max="2" step="0.05" value="1"></div>
       <div class="field"><label class="l">🔧 Kendi ses motorum (xrtkoyunblok sesi)</label>
+        <div class="field" id="cartBox" style="border:1px dashed var(--line);border-radius:12px;padding:10px;margin-bottom:10px"><label class="l" for="cartKey">🎙 Cartesia sesi (isteğe bağlı · sadece Nova konuşurken)</label>
+          <div class="krow"><input type="password" id="cartKey" placeholder="sk_car_..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" data-eye="cartKey" aria-label="Göster/gizle">👁</button></div>
+          <input type="text" id="cartVoice" placeholder="Ses kimliği (voice id), örn. c98c0a56-…" autocomplete="off" style="margin-top:6px">
+          <label class="check" style="margin-top:6px"><input type="checkbox" id="cartOn"><span>Nova’nın cevaplarını bu sesle oku (hata olursa cihaz sesi devreye girer)</span></label>
+          <button type="button" class="btn" id="cartTest" style="margin-top:6px">🔊 Sesi dene</button>
+          <div class="hint">Anahtar sadece bu cihazın tarayıcısında saklanır, dosyaya yazılmaz. Cartesia ücretsiz planı ayda yaklaşık 20 bin karakter (1 karakter = 1 kredi) verir; Nova her cevapta en fazla 450 karakter okutur. Anahtarını kimseyle paylaşma.</div></div>
         <label class="check"><input type="checkbox" id="ownTts"><span>Okumayı <b>kendi ses motoruyla</b> yap. Hiçbir siteye ya da anahtara bağlanmaz; ses motoru sitenin içindeki <b>motor</b> klasöründen gelir ve ses senin ayarlarınla oluşturulur.</span></label>
         <div class="field" style="margin-top:8px"><label class="l" for="ownVoice">Ses karakteri</label><select id="ownVoice"><option value="tr">Doğal (varsayılan)</option><option value="tr+m1">Erkek 1 (kalın)</option><option value="tr+m2">Erkek 2</option><option value="tr+m3">Erkek 3 (dengeli)</option><option value="tr+m4">Erkek 4</option><option value="tr+m5">Erkek 5</option><option value="tr+m6">Erkek 6 (sert)</option><option value="tr+m7">Erkek 7 (genç)</option><option value="tr+f1">Kadın 1</option><option value="tr+f2">Kadın 2</option><option value="tr+f3">Kadın 3</option><option value="tr+f4">Kadın 4</option><option value="tr+f5">Kadın 5</option><option value="tr+whisper">Fısıltı</option><option value="tr+croak">Yaşlı/kısık</option></select></div>
         <div class="field"><label class="l" for="ownPitch">Perde (kalınlık): <span id="ownPitchVal">40</span></label><input type="range" id="ownPitch" min="0" max="99" step="1" value="40"></div>
@@ -1128,6 +1149,7 @@ body.locked #app{opacity:0;transition:opacity 2s ease}
 <div id="waitModal"><div class="sheet" role="dialog" aria-label="Bekleme paneli">
   <div class="hd"><span>⏳ BEKLEME PANELİ</span><button type="button" id="btnCloseWait" aria-label="Kapat">×</button></div>
   <div class="bd">
+    <div class="note" style="margin:12px 0 0"><b>Bu ne işe yarar?</b> Bir süre (varsayılan 4 dk) yazı kutusuna dokunmazsan “Orada mısın?” diye sorar, cevap vermezsen ekranı 4 haneli şifreli kilide alır. Ders çalışırken ya da Nova açıkken kilitlenmez; “Çalışma modu” kilidi tamamen kapatır. Kendin başlatmak için bu paneli aç.</div>
     <div class="note" id="wpStat" style="margin:12px 0"></div>
     <h4 style="margin:10px 0 6px">🔑 4 haneli şifre</h4>
     <div class="field" id="wpOldRow"><label class="l" for="wpOld">Eski şifre</label><input id="wpOld" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></div>
@@ -1297,7 +1319,7 @@ const PERSONAS = [
 
 const DEF = {
   provider:"gemini", geminiKey:"", openaiKey:"", geminiModel:"gemini-2.5-flash", openaiModel:"gpt-4o-mini", geminiCustom:"", openaiCustom:"",
-  fallback:true, lang:"tr-TR", ttsVoice:"", ttsRate:1, ttsPitch:1, waitFx:true, fxStyle:"gemini", fxVer:3, waitPin:"", waitWork:false, waitMin:4, waitAsk:25, waitAsked:false, jvWake:true, jvName:"", jvCmds:[], jvMode:"full", jvAuto:true, jvTab:"new", jvCity:"", jvVoice:true, bubClear:true, bubA:0.4, webGround:true, bookActive:"", fxOutro:true, fxHide:"research", fxTheme:false, fxOutroSec:4, layMode:"auto", fxSpeed:1, fxWarm:true, fxCore:"#ff8a1f", fxC1:"", fxC2:"", fxDensity:1, fxSide:true, fxIdle:true, fxIdleC1:"#2b7bff", fxIdleC2:"#6fb8ff", fxOpIdle:0.8, fxOpWait:1, fxOrb:true, fxGlass:true, ownTts:false, ownVoice:"tr+m3", ownPitch:40, ownSpeed:150, ownWarm:8, ownReverb:14, ttsVol:1, ttsGap:280, ttsProsody:true, ttsProfile:null, autoSpeak:false, theme:"cyber", persona:"general", extra:"", accent:"", exportKeys:true, creativity:1, council:false, imgEngine:"auto", cfUrl:"", cfSecret:"", imgLimit:100, imgUsed:{d:"",n:0}, gModel:"gemini-2.5-flash-image", pKey:"", pModel:"flux", imgStyle:"", imgRatio:"1:1", imgQuality:false, orPicked:false, orKey:"", orModels:["meta-llama/llama-3.3-70b-instruct:free","qwen/qwen3-coder:free","openai/gpt-oss-120b:free"], customPersonas:[]
+  fallback:true, lang:"tr-TR", ttsVoice:"", ttsRate:1, ttsPitch:1, waitFx:true, fxStyle:"gemini", fxVer:3, waitPin:"", waitWork:false, waitMin:4, waitAsk:25, waitAsked:false, cartKey:"", cartVoice:"", cartOn:false, cartModel:"sonic-3", jvWake:true, jvName:"", jvCmds:[], jvMode:"full", jvAuto:true, jvTab:"new", jvCity:"", jvVoice:true, bubClear:true, bubA:0.4, webGround:true, bookActive:"", fxOutro:true, fxHide:"research", fxTheme:false, fxOutroSec:4, layMode:"auto", fxSpeed:1, fxWarm:true, fxCore:"#ff8a1f", fxC1:"", fxC2:"", fxDensity:1, fxSide:true, fxIdle:true, fxIdleC1:"#2b7bff", fxIdleC2:"#6fb8ff", fxOpIdle:0.8, fxOpWait:1, fxOrb:true, fxGlass:true, ownTts:false, ownVoice:"tr+m3", ownPitch:40, ownSpeed:150, ownWarm:8, ownReverb:14, ttsVol:1, ttsGap:280, ttsProsody:true, ttsProfile:null, autoSpeak:false, theme:"cyber", persona:"general", extra:"", accent:"", exportKeys:true, creativity:1, council:false, imgEngine:"auto", cfUrl:"", cfSecret:"", imgLimit:100, imgUsed:{d:"",n:0}, gModel:"gemini-2.5-flash-image", pKey:"", pModel:"flux", imgStyle:"", imgRatio:"1:1", imgQuality:false, orPicked:false, orKey:"", orModels:["meta-llama/llama-3.3-70b-instruct:free","qwen/qwen3-coder:free","openai/gpt-oss-120b:free"], customPersonas:[]
 };
 
 /* ================= Durum ================= */
@@ -3110,6 +3132,20 @@ if(WAIT.hash) setTimeout(() => lockNow(true), 50);
 else setTimeout(() => { if(!navigator.webdriver && !S.settings.waitAsked && !waitPinSet() && WAIT.state === "active"){ WAIT.state = "setup"; document.body.classList.add("locked"); setInert(true); lockShow("create1"); } }, 3600);
 
 /* ===== Nova: sesli asistan (kendi tasarımımız) ===== */
+/* Cartesia sesi (isteğe bağlı): sadece Nova'nın cevaplarında; hata olursa cihaz sesine döner */
+async function cartSpeak(text, done, errCb){
+  const key = String(S.settings.cartKey || "").replace(/[^\x21-\x7E]/g, ""), voice = String(S.settings.cartVoice || "").trim(), clean = cleanForSpeech(text || "").slice(0, 450);
+  if(!clean){ done(); return; }
+  try{
+    const r = await fetch("https://api.cartesia.ai/tts/bytes", {method:"POST", signal:AbortSignal.timeout(25000), headers:{"Cartesia-Version":"2026-08-14", "X-API-Key":key, "Content-Type":"application/json"},
+      body:JSON.stringify({model_id:S.settings.cartModel || "sonic-3", transcript:clean, voice:voice, language:"tr", output_format:{container:"wav", encoding:"pcm_s16le", sample_rate:24000}, generation_config:{speed:1, volume:.8, emotion:"content"}})});
+    if(!r.ok){ let m = ""; try{ m = (await r.text()).slice(0, 140); }catch(_){} throw new Error("HTTP " + r.status + (m ? " " + m : "") + (r.status === 401 || r.status === 403 ? " (anahtarı kontrol et)" : r.status === 402 || r.status === 429 ? " (kredi bitmiş ya da çok hızlı istek olabilir)" : "")); }
+    const url = URL.createObjectURL(await r.blob()); stopSpeak(); const a = new Audio(url); gAudio = a; let fin = false;
+    const end = () => { if(fin) return; fin = true; if(gAudio === a) gAudio = null; URL.revokeObjectURL(url); done(); };
+    a.onended = end; a.onerror = () => { if(fin) return; fin = true; URL.revokeObjectURL(url); if(errCb) errCb("ses dosyası çalınamadı"); else done(); };
+    await a.play();
+  }catch(e){ const m = e && e.name === "TypeError" ? "Cartesia'ya tarayıcıdan bağlanılamadı (internet ya da tarayıcı engeli)" : (e && e.message ? e.message : String(e)); if(errCb) errCb(m); else done(); }
+}
 const JV = {on:false, rec:null, mic:false, state:"idle", awake:0, hist:[], speaking:false, working:false, raf:0, t0:0, amp:0, mode:"full", ask:null, parts:null};
 const JV_SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const jvTr = x => String(x || "").toLocaleLowerCase("tr").replace(/[’'`´]/g, "'").trim();
@@ -3143,8 +3179,8 @@ function jvSay(text, after){
   jvLog("jv", text); if(S.settings.jvVoice === false || !JV.on){ if(JV.mode === "mini") jvState("idle", jvShort(text, 110)); if(after) after(); return; }
   let fin = false; const done = () => { if(fin) return; fin = true; JV.speaking = false; jvState("idle"); if(JV.ask) JV.awake = Date.now() + 20000; if(after) after(); jvResume(); };
   JV.speaking = true; jvState("speak", JV.mode === "mini" ? jvShort(text, 110) : undefined); jvPause();
-  try{ speak(text, done); }catch(_){ done(); }
-  setTimeout(done, Math.min(60000, 5000 + text.length * 110));
+  try{ if(S.settings.cartOn && S.settings.cartKey && S.settings.cartVoice) cartSpeak(text, done, m => { toast("🔧 " + m + " — cihaz sesiyle okunuyor.", 6000); try{ speak(text, done); }catch(_){ done(); } }); else speak(text, done); }catch(_){ done(); }
+  setTimeout(done, Math.min(60000, 8000 + text.length * 110));
 }
 function jvPause(){ if(JV.rec){ try{ JV.rec.onend = null; JV.rec.abort(); }catch(_){} JV.rec = null; } }
 function jvResume(){ if(JV.on && JV.mic && !JV.speaking && !JV.working && !JV.rec) setTimeout(jvListen, 250); if(JV.on && !JV.speaking && !JV.working) jvState("listen"); }
@@ -3463,7 +3499,7 @@ $("jvCmdBtn").onclick = () => jvFormOpen(); $("jfCancel").onclick = jvFormClose;
 $("jfTab").onchange = () => { S.settings.jvTab = $("jfTab").value; setDirty(true); };
 $("jfSave").onclick = () => { const say = $("jfSay").value.trim(), to = $("jfTo").value.trim(); if(!say || !to){ toast("Ne söyleyince ne yapacağını yaz.", 3000); return; } const a = jvCmds(), i = a.findIndex(c => jvTr(c.say) === jvTr(say)); const o = {say:say, to:to, reply:$("jfReply").value.trim()}; if(i >= 0) a[i] = o; else a.push(o); setDirty(true); $("jfSay").value = ""; $("jfTo").value = ""; $("jfReply").value = ""; jvFormList(); toast("Komut kaydedildi: “" + say + "”", 3000); };
 document.addEventListener("keydown", e => { if(e.key === "Escape"){ if($("jvForm").classList.contains("show")) jvFormClose(); else if(JV.on) jvClose(); } });
-$("chipJarvis").onclick = () => jvOpen();
+$("chipJarvis").onclick = () => jvOpen(); $("btnNova").onclick = () => jvOpen();
 /* ===== Ödev / belge dosyası (.docx): yazı + fotoğraf; Word, Google Docs ve LibreOffice'te düzenlenir ===== */
 const DOC_CRC = (() => { const t = []; for(let n = 0; n < 256; n++){ let c = n; for(let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
 function docCrc(u8){ let c = 0xFFFFFFFF; for(let i = 0; i < u8.length; i++) c = DOC_CRC[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
@@ -3672,7 +3708,7 @@ $("prevClose").onclick = closePreview;
 $("prevReload").onclick = () => { $("prevFrame").srcdoc = ""; setTimeout(() => { $("prevFrame").srcdoc = prevHtml; }, 30); };
 
 /* ================= Ayarlar ================= */
-const TABS = [["kurulum", "📖 Kurulum"], ["anahtar", "🔑 Anahtarlar"], ["konsey", "🧠 Konsey"], ["resim", "🎨 Resim"], ["video", "🎬 Video"], ["kisilik", "🤖 Kişilik"], ["animasyon", "✨ Animasyon"], ["gorunum", "🎛 Görünüm"], ["yedek", "💾 Yedek"], ["hakkinda", "ℹ Hakkında"], ["all", "☰ Tümü"]];
+const TABS = [["kurulum", "📖 Kurulum"], ["anahtar", "🔑 Anahtarlar"], ["konsey", "🧠 Konsey"], ["resim", "🎨 Resim"], ["video", "🎬 Video (istem)"], ["nova", "🎙 Nova"], ["kisilik", "🤖 Kişilik"], ["animasyon", "✨ Animasyon"], ["gorunum", "🎛 Görünüm"], ["yedek", "💾 Yedek"], ["hakkinda", "ℹ Hakkında"], ["all", "☰ Tümü"]];
 function updateGuideStatus(){
   const g = $("gStatus"); if(!g) return;
   const row = (ok, t) => '<div class="' + (ok ? "ok" : "") + '">' + (ok ? "✅ " : "○ ") + t + "</div>";
@@ -3686,10 +3722,20 @@ function showTab(t){
   document.querySelectorAll("#modal .sec[data-tab]").forEach(e => { e.style.display = (t === "all" || e.dataset.tab === t) ? "" : "none"; });
   document.querySelectorAll("#stabs button").forEach(b => b.classList.toggle("on", b.dataset.tabbtn === t));
   const bd = document.querySelector("#modal .bd"); if(bd) bd.scrollTop = 0;
-  lsSet("xrt-tab", t); updateGuideStatus();
+  lsSet("xrt-tab", t); updateGuideStatus(); if(t === "nova") novaTabStatus(); if(!TABS_MAIN.includes(t)) tabsMore(true);
   const on = document.querySelector("#stabs button.on"); if(on && on.scrollIntoView){ try{ on.scrollIntoView({inline:"center", block:"nearest"}); }catch(_){} }
 }
-$("stabs").innerHTML = TABS.map(x => '<button type="button" role="tab" data-tabbtn="' + x[0] + '">' + x[1] + "</button>").join("");
+const TABS_MAIN = ["kurulum", "anahtar", "konsey", "nova", "gorunum"];
+function tabsMore(on){ $("stabs").classList.toggle("more", on); const b = $("tabMore"); if(b) b.textContent = on ? "▴ Daha az" : "⋯ Daha fazla"; }
+$("stabs").innerHTML = TABS.map(x => '<button type="button" role="tab" data-tabbtn="' + x[0] + '"' + (TABS_MAIN.includes(x[0]) ? "" : ' class="t2"') + ">" + x[1] + "</button>").join("") + '<button type="button" id="tabMore" class="tmore">⋯ Daha fazla</button>';
+$("tabMore").onclick = () => tabsMore(!$("stabs").classList.contains("more"));
+function novaTabStatus(){
+  const g = $("novaStat"); if(!g) return; const row = (ok, t) => '<div class="' + (ok ? "ok" : "") + '">' + (ok ? "✅ " : "○ ") + t + "</div>", sr = !!(window.SpeechRecognition || window.webkitSpeechRecognition), https = location.protocol !== "file:";
+  g.innerHTML = row(sr, "Sesle dinleme " + (sr ? "bu tarayıcıda var" : "bu tarayıcıda yok (Chrome/Edge kullan)")) + row(https, https ? "Adres uygun (mikrofon çalışabilir)" : "Dosya olarak açılmış: mikrofon çalışmaz, https adresinden aç")
+    + row(true, "Asistanın adı: " + jvName()) + row(!!(keyOf("gemini") || keyOf("openai")), "Sohbet cevapları için yapay zekâ anahtarı " + ((keyOf("gemini") || keyOf("openai")) ? "girili" : "yok (site açma, saat, hava yine çalışır)"))
+    + row(!!(S.settings.cartOn && S.settings.cartKey), "Cartesia sesi " + ((S.settings.cartOn && S.settings.cartKey) ? "açık" : "kapalı (cihaz sesi kullanılır)")) + row((S.settings.jvCmds || []).length > 0, (S.settings.jvCmds || []).length + " özel komutun var");
+}
+$("novaStart").onclick = () => { $("modal").classList.remove("show"); jvOpen(); };
 $("stabs").addEventListener("click", e => { const b = e.target.closest("[data-tabbtn]"); if(b) showTab(b.dataset.tabbtn); });
 document.addEventListener("click", e => { const b = e.target.closest("[data-gotab]"); if(b) showTab(b.dataset.gotab); });
 function openSettings(sec){
@@ -3716,7 +3762,7 @@ function pinStat(){
 }
 function syncSettingsUI(){
   const s = S.settings;
-  $("geminiKey").value = s.geminiKey; $("openaiKey").value = s.openaiKey; $("geminiCustom").value = s.geminiCustom; $("openaiCustom").value = s.openaiCustom;
+  $("cartKey").value = s.cartKey || ""; $("cartVoice").value = s.cartVoice || ""; $("cartOn").checked = !!s.cartOn; $("geminiKey").value = s.geminiKey; $("openaiKey").value = s.openaiKey; $("geminiCustom").value = s.geminiCustom; $("openaiCustom").value = s.openaiCustom;
    $("ttsVol").value = s.ttsVol == null ? 1 : s.ttsVol; $("volVal").textContent = String(Math.round((s.ttsVol == null ? 1 : s.ttsVol) * 100)); ownSync(); $("ttsGap").value = s.ttsGap == null ? 280 : s.ttsGap; $("gapVal").textContent = String(s.ttsGap == null ? 280 : s.ttsGap); $("ttsProsody").checked = s.ttsProsody !== false; $("layMode").value = s.layMode || "auto"; $("waitFx").checked = s.waitFx !== false; $("fxStyle").value = s.fxStyle || "show"; $("fxSpeed").value = s.fxSpeed || 1; $("fxSpeedVal").textContent = String(s.fxSpeed || 1); $("fxDensity").value = s.fxDensity || 1; $("fxDensityVal").textContent = String(s.fxDensity || 1); $("fxWarm").checked = s.fxWarm !== false; $("fxGlass").checked = s.fxGlass !== false; $("fxSide").checked = s.fxSide !== false; $("fxIdle").checked = s.fxIdle !== false; $("bubClear").checked = s.bubClear !== false; $("bubA").value = Math.round((s.bubA == null ? 0.4 : s.bubA) * 100); $("bubAVal").textContent = $("bubA").value; $("webGround").checked = s.webGround !== false; $("fxHide").value = s.fxHide || "research"; $("fxTheme").checked = !!s.fxTheme; $("fxOutro").checked = s.fxOutro !== false; $("fxOutroSec").value = s.fxOutroSec || 4; $("fxOutroSecVal").textContent = String(s.fxOutroSec || 4); $("fxOpIdle").value = Math.round((s.fxOpIdle == null ? 0.8 : s.fxOpIdle) * 100); $("fxOpIdleVal").textContent = $("fxOpIdle").value; $("fxOpWait").value = Math.round((s.fxOpWait == null ? 1 : s.fxOpWait) * 100); $("fxOpWaitVal").textContent = $("fxOpWait").value; if(s.fxIdleC1) $("fxIdleC1").value = s.fxIdleC1; if(s.fxIdleC2) $("fxIdleC2").value = s.fxIdleC2; $("fxOrb").checked = s.fxOrb !== false; $("fxCore").value = s.fxCore || "#ff8a1f"; if(s.fxC1) $("fxC1").value = s.fxC1; if(s.fxC2) $("fxC2").value = s.fxC2; fxUpdate();  $("ttsPitch").value = s.ttsPitch || 1; $("pitchVal").textContent = String(s.ttsPitch || 1); $("fallback").checked = !!s.fallback; $("council").checked = !!s.council; $("imgEngine").value = s.imgEngine === "gemini" ? "gemini" : "auto"; $("cfUrl").value = s.cfUrl || ""; $("cfSecret").value = s.cfSecret || ""; $("imgLimit").value = s.imgLimit || 100; $("imgUsedLbl").textContent = "Bugün kullanılan: " + ((s.imgUsed && s.imgUsed.d === new Date().toISOString().slice(0, 10)) ? s.imgUsed.n : 0) + "."; $("gModel").value = s.gModel || "gemini-2.5-flash-image"; $("imgStyle").value = s.imgStyle || ""; $("imgRatio").value = s.imgRatio || "1:1"; $("orKey").value = s.orKey || ""; (s.orModels || []).forEach((m, i) => { const e = $("orM" + i); if(e) e.value = m; }); $("extra").value = s.extra; $("lang").value = s.lang; $("ttsRate").value = s.ttsRate; $("rateVal").textContent = String(s.ttsRate);
   $("exportKeys").checked = !!s.exportKeys;
   document.querySelectorAll("#provSeg button").forEach(b => b.classList.toggle("on", b.dataset.prov === s.provider));
@@ -3724,6 +3770,8 @@ function syncSettingsUI(){
 }
 const bindVal = (id, key, tr) => $(id).addEventListener("input", e => { S.settings[key] = tr ? tr(e.target.value) : e.target.value; setDirty(true); updateHeader(); });
 bindVal("geminiKey", "geminiKey", v => v.trim()); bindVal("openaiKey", "openaiKey", v => v.trim());
+bindVal("cartKey", "cartKey", v => v.replace(/[^\x21-\x7E]/g, "")); bindVal("cartVoice", "cartVoice", v => v.trim()); $("cartOn").onchange = e => { S.settings.cartOn = e.target.checked; setDirty(true); };
+$("cartTest").onclick = () => { if(!S.settings.cartKey || !S.settings.cartVoice){ toast("Önce anahtarı ve ses kimliğini yaz.", 4000); return; } primeSpeech(); cartSpeak("Selam, ben " + jvName() + ". Sesim böyle.", () => {}, m => toast("Cartesia hatası: " + m, 9000)); };
 bindVal("geminiCustom", "geminiCustom", v => v.trim()); bindVal("openaiCustom", "openaiCustom", v => v.trim()); bindVal("extra", "extra");
 $("creat").addEventListener("input", e => setCreat(parseInt(e.target.value, 10)));
 $("autosave").onchange = async e => {
@@ -3893,7 +3941,7 @@ function snapshot(forStore){
   const keep = c => c.messages.length || c.draft;
   const st = {settings:JSON.parse(JSON.stringify(S.settings)), current:S.current, notes:S.notes || "", books:JSON.parse(JSON.stringify(S.books || [])), savedAt:Date.now(),
     chats:JSON.parse(JSON.stringify(S.chats.filter(keep)))};
-  if(!forStore && !st.settings.exportKeys){ st.settings.geminiKey = ""; st.settings.openaiKey = ""; st.settings.orKey = ""; st.settings.cfSecret = ""; }
+  if(!forStore && !st.settings.exportKeys){ st.settings.geminiKey = ""; st.settings.openaiKey = ""; st.settings.cartKey = ""; st.settings.orKey = ""; st.settings.cfSecret = ""; }
   st.chats.forEach(c => { c.messages = c.messages.filter(m => !m.error); });
   st.chats = st.chats.filter(keep);
   if(!st.chats.find(c => c.id === st.current)) st.current = st.chats[0] ? st.chats[0].id : null;
